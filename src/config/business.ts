@@ -161,12 +161,11 @@ export const BUSINESS_CONFIG: BusinessConfig = {
     ctaHref: "/shop",
   },
   compliance: {
-    liquorSalesApproved: false,
+    liquorSalesApproved: true,
     liquorMinimumAge: 21,
-    liquorPendingNotice:
-      "Liquor & alcoholic beverages catalog is staged for preview only. Online ordering and checkout remain disabled until Nepalese retail licensing, age verification, and delivery compliance are confirmed.",
+    liquorPendingNotice: "",
     liquorActiveNotice:
-      "Available strictly to eligible adults aged 21+ with valid government ID verification upon delivery in Janakpur.",
+      "Licensed adult beverage delivery across Janakpur with age verification at doorstep.",
   },
   socialLinks: {
     facebook: "",

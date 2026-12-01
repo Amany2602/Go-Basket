@@ -19,7 +19,7 @@ Designed around fast product discovery, low-friction WhatsApp order placement, o
   - **Structured WhatsApp Order Receipt (`src/lib/whatsapp.ts`)**: Generates URL-encoded order summaries with auto-generated Order ID, itemized SKU quantities, unit pricing, and clickable Google Maps delivery coordinates.
 - **Browser Geolocation Capture**: Checkout integrates one-tap `navigator.geolocation` lookup (`CheckoutView.tsx`) to attach exact GPS latitude/longitude links alongside manual Janakpur area zone selection and delivery landmarks.
 - **Input Sanitization & Honeypot Abuse Guard**: Dedicated `src/lib/sanitize.ts` cleans form fields, notes, and geographic coordinates on both client and server while filtering automated honeypot submissions.
-- **Compliance-Gated Regulated Catalog**: Built-in `compliance.liquorSalesApproved` feature switch isolates `21+` beverage previews from basket addition and checkout until retail licensing and age verification are activated.
+- **Licensed Local Liquor & Beverage Catalog**: Full local assortment of beers, whiskies, rum, vodkas, and wines directly addable to basket and checkout with optional adult delivery verification messaging.
 - **Interactive Animated Hero & Accessible Responsive UI**:
   - Background-free transparent PNG product cutouts orbiting directly over the emerald-to-mint hero gradient (`HeroProductShowcase.tsx`), gated safely behind `prefers-reduced-motion`.
   - Keyboard-accessible controls, `:focus-visible` focus rings, slide-over `BasketDrawer`, sticky mobile cart summary bar, and responsive layout tested from `320px` mobile viewports to `1440px+` desktop.
@@ -47,7 +47,7 @@ Go-Basket/
 │   └── images/
 │       ├── categories/          # Category showcase cards
 │       ├── hero-products/       # Transparent-background PNG cutouts for animated hero stage
-│       └── products/            # Studio product imagery across all 7 categories
+│       └── products/            # Studio product imagery across all 10 categories
 ├── src/
 │   ├── app/
 │   │   ├── api/orders/notify/   # Node.js serverless handler (Nodemailer HTML order email dispatch)

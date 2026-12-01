@@ -4,10 +4,13 @@ export type CategorySlug =
   | "liquor"
   | "grocery"
   | "snacks"
+  | "chocolates-sweets"
   | "bakery"
   | "fast-food"
   | "beverages"
-  | "daily-essentials";
+  | "personal-care"
+  | "daily-essentials"
+  | "spices-puja";
 
 export interface Category {
   slug: CategorySlug;

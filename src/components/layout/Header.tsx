@@ -330,11 +330,6 @@ export function Header() {
                       }`}
                     >
                       <span>{cat.name}</span>
-                      {cat.regulated && (
-                        <span className="rounded-full bg-[#A6F45B] px-2 py-0.5 text-[10px] font-bold text-[#064E42]">
-                          21+
-                        </span>
-                      )}
                     </Link>
                   ))}
                 </div>
@@ -460,9 +455,6 @@ export function Header() {
               <span className="inline-flex items-center gap-2">
                 <Wine className="h-4 w-4 text-[#087A58]" aria-hidden="true" />
                 <span>Liquor &amp; Beverages</span>
-              </span>
-              <span className="rounded-full bg-[#A6F45B] px-2 py-0.5 text-[10px] font-bold">
-                21+
               </span>
             </Link>
             <div className="my-1 grid grid-cols-2 gap-1 border-t border-[#E6ECE9] pt-2">

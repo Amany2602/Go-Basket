@@ -2,8 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Search, ShieldAlert, SlidersHorizontal, X } from "lucide-react";
-import { BUSINESS_CONFIG } from "@/config/business";
+import { Search, SlidersHorizontal, X } from "lucide-react";
 import { CATEGORIES } from "@/data/categories";
 import { PRODUCTS, getEligibleCatalogProducts } from "@/data/products";
 import { ProductCard } from "@/components/products/ProductCard";
@@ -32,9 +31,6 @@ export function CatalogExplorer({
   const [query, setQuery] = useState(initialQuery);
   const [onlyAvailable, setOnlyAvailable] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>("featured");
-
-  const liquorApproved = BUSINESS_CONFIG.compliance.liquorSalesApproved;
-  const viewingLiquor = selectedCategory === "liquor";
 
   const filteredProducts = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -102,23 +98,6 @@ export function CatalogExplorer({
         </p>
       </div>
 
-      {viewingLiquor && !liquorApproved && (
-        <div
-          role="note"
-          className="mb-6 flex items-start gap-3 rounded-2xl border border-[#B8E3D2] bg-[#EAF7F1] p-4 text-xs leading-relaxed text-[#064E42] sm:text-sm"
-        >
-          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#087A58]" aria-hidden="true" />
-          <div>
-            <p className="font-bold">
-              Liquor &amp; Alcoholic Beverages — Compliance Gate Active
-            </p>
-            <p className="mt-0.5 text-[#151515]/90">
-              {BUSINESS_CONFIG.compliance.liquorPendingNotice}
-            </p>
-          </div>
-        </div>
-      )}
-
       {!hideCategoryTabs && (
         <div
           className="no-scrollbar mb-6 flex gap-2 overflow-x-auto pb-1"
@@ -135,7 +114,7 @@ export function CatalogExplorer({
                 : "border border-[#E6ECE9] bg-white text-[#151515] hover:border-[#087A58] hover:bg-[#EAF7F1]"
             }`}
           >
-            All Eligible Products
+            All Products
           </button>
           {CATEGORIES.map((cat) => {
             const active = selectedCategory === cat.slug;

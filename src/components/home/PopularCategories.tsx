@@ -24,8 +24,8 @@ export function PopularCategories() {
         </Link>
       </div>
 
-      {/* 6 Pastel Category Cards matching Screenshot 1 */}
-      <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
+      {/* 10 Pastel Category Cards in clean 5x2 Grid */}
+      <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
         {categories.map((cat) => {
           const itemCount = PRODUCTS.filter((p) => p.category === cat.slug).length;
           return (
@@ -34,7 +34,7 @@ export function PopularCategories() {
               href={`/categories/${cat.slug}`}
               className={`group flex flex-col items-center rounded-2xl border p-4 text-center transition-all duration-200 hover:-translate-y-1 hover:shadow-md ${cat.pastelClass}`}
             >
-              <div className="relative mb-3 aspect-square w-24 overflow-hidden rounded-2xl bg-white/80 shadow-xs sm:w-28">
+              <div className="relative mb-3 aspect-square w-24 overflow-hidden rounded-2xl bg-white shadow-xs sm:w-28">
                 <Image
                   src={cat.image}
                   alt={cat.name}
@@ -54,9 +54,7 @@ export function PopularCategories() {
                 {cat.name}
               </h3>
               <p className="mt-0.5 text-xs font-medium text-[#5E6461]">
-                {cat.regulated
-                  ? `${itemCount} Sample Items`
-                  : `${itemCount} ${itemCount === 1 ? "Product" : "Products"}`}
+                {`${itemCount} ${itemCount === 1 ? "Product" : "Products"}`}
               </p>
             </Link>
           );

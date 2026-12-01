@@ -2,8 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ChevronRight, ShieldAlert, Wine } from "lucide-react";
-import { BUSINESS_CONFIG } from "@/config/business";
+import { ChevronRight, Wine } from "lucide-react";
 import { PRODUCTS } from "@/data/products";
 import { ProductCard } from "@/components/products/ProductCard";
 
@@ -11,34 +10,43 @@ type BestSellerTabId =
   | "liquor"
   | "beer"
   | "whisky"
+  | "rum"
   | "vodka"
   | "wine"
   | "grocery"
-  | "bakery"
-  | "snacks";
+  | "chocolates-sweets"
+  | "snacks"
+  | "bakery";
 
 const BEST_SELLER_TABS: readonly { id: BestSellerTabId; label: string; isLiquor?: boolean }[] = [
-  { id: "liquor", label: "Liquor", isLiquor: true },
+  { id: "liquor", label: "All Liquor", isLiquor: true },
   { id: "beer", label: "Beer", isLiquor: true },
   { id: "whisky", label: "Whisky", isLiquor: true },
+  { id: "rum", label: "Rum", isLiquor: true },
   { id: "vodka", label: "Vodka", isLiquor: true },
   { id: "wine", label: "Wine", isLiquor: true },
   { id: "grocery", label: "Grocery" },
-  { id: "bakery", label: "Bakery" },
   { id: "snacks", label: "Snacks" },
+  { id: "chocolates-sweets", label: "Chocolates" },
+  { id: "bakery", label: "Bakery" },
 ];
 
 export function BestSellersSection() {
   const [activeTab, setActiveTab] = useState<BestSellerTabId>("liquor");
 
   const activeIsLiquorTab = BEST_SELLER_TABS.find((t) => t.id === activeTab)?.isLiquor;
-  const liquorApproved = BUSINESS_CONFIG.compliance.liquorSalesApproved;
 
   const filteredProducts = useMemo(() => {
     if (activeTab === "liquor") {
-      return PRODUCTS.filter((p) => p.category === "liquor");
+      return PRODUCTS.filter((p) => p.category === "liquor").slice(0, 10);
     }
-    if (activeTab === "beer" || activeTab === "whisky" || activeTab === "vodka" || activeTab === "wine") {
+    if (
+      activeTab === "beer" ||
+      activeTab === "whisky" ||
+      activeTab === "rum" ||
+      activeTab === "vodka" ||
+      activeTab === "wine"
+    ) {
       return PRODUCTS.filter(
         (p) =>
           p.category === "liquor" &&
@@ -59,7 +67,7 @@ export function BestSellersSection() {
           {activeIsLiquorTab && (
             <span className="inline-flex items-center gap-1 rounded-full bg-[#EAF7F1] px-3 py-1 text-xs font-bold text-[#064E42]">
               <Wine className="h-3.5 w-3.5 text-[#087A58]" aria-hidden="true" />
-              <span>21+ Regulated Catalog</span>
+              <span>Local Spirits &amp; Chilled Beer</span>
             </span>
           )}
         </div>
@@ -101,22 +109,6 @@ export function BestSellersSection() {
           );
         })}
       </div>
-
-      {/* Compliance Notice when Viewing Regulated Liquor Tabs before Legal Approval */}
-      {activeIsLiquorTab && !liquorApproved && (
-        <div
-          role="note"
-          className="mb-6 flex items-start gap-3 rounded-2xl border border-[#B8E3D2] bg-[#EAF7F1] px-4 py-3.5 text-xs leading-relaxed text-[#064E42] sm:text-sm"
-        >
-          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#087A58]" aria-hidden="true" />
-          <div>
-            <p className="font-bold">Regulated Category — Preview Mode Only</p>
-            <p className="mt-0.5 text-[#151515]/85">
-              {BUSINESS_CONFIG.compliance.liquorPendingNotice}
-            </p>
-          </div>
-        </div>
-      )}
 
       {/* 5-Column Product Grid */}
       <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
