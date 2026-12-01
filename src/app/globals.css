@@ -1,26 +1,156 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-page: #FFFFFF;
+  --bg-soft: #F7F8F7;
+  --bg-mint-light: #EAF7F1;
+  --bg-mint: #B8E3D2;
+  --brand-emerald: #087A58;
+  --brand-emerald-deep: #075C49;
+  --brand-dark-green: #064E42;
+  --brand-lime: #A6F45B;
+  --ink-primary: #151515;
+  --ink-secondary: #5E6461;
+  --ink-muted: #777777;
+  --border-subtle: #E6ECE9;
+  --danger: #C62828;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-page);
+  --color-foreground: var(--ink-primary);
+  --color-emerald: var(--brand-emerald);
+  --color-emerald-deep: var(--brand-emerald-deep);
+  --color-darkgreen: var(--brand-dark-green);
+  --color-mint: var(--bg-mint);
+  --color-mint-light: var(--bg-mint-light);
+  --color-lime: var(--brand-lime);
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-playfair), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  text-align: start;
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Accessible focus rings using :focus-visible */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand-emerald);
+  outline-offset: 2px;
+}
+
+/* Ensure crisp numeric alignment in prices and steppers */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.heading-balance {
+  text-wrap: balance;
+}
+
+/* Prevent scroll chaining behind native modal dialogs */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(6 78 66 / 0.45);
+  backdrop-filter: blur(2px);
+}
+
+/* Canonical visually-hidden utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Validation after interaction only (:user-invalid) */
+:is(input, select, textarea):user-invalid {
+  border-color: var(--danger);
+}
+
+/* Hide scrollbars cleanly for horizontal category rails */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Organic levitation keyframes for transparent hero product cutouts */
+@keyframes hero-float-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(2deg);
+  }
+}
+
+@keyframes hero-float-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 9px, 0) rotate(-2.5deg);
+  }
+}
+
+@keyframes hero-float-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(1.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-hero-float-a {
+    animation: hero-float-a 4.2s ease-in-out infinite;
+  }
+  .animate-hero-float-b {
+    animation: hero-float-b 4.9s ease-in-out infinite;
+  }
+  .animate-hero-float-c {
+    animation: hero-float-c 5.4s ease-in-out infinite;
+  }
 }
