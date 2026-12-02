@@ -108,11 +108,10 @@ export function CatalogExplorer({
             type="button"
             onClick={() => setSelectedCategory("all")}
             aria-pressed={selectedCategory === "all"}
-            className={`min-h-[42px] shrink-0 rounded-full px-5 text-xs font-bold transition sm:text-sm ${
-              selectedCategory === "all"
+            className={`min-h-[42px] shrink-0 rounded-full px-5 text-xs font-bold transition sm:text-sm ${selectedCategory === "all"
                 ? "bg-[#064E42] text-white shadow-xs"
                 : "border border-[#E6ECE9] bg-white text-[#151515] hover:border-[#087A58] hover:bg-[#EAF7F1]"
-            }`}
+              }`}
           >
             All Products
           </button>
@@ -124,11 +123,10 @@ export function CatalogExplorer({
                 type="button"
                 onClick={() => setSelectedCategory(cat.slug)}
                 aria-pressed={active}
-                className={`min-h-[42px] shrink-0 rounded-full px-5 text-xs font-bold transition sm:text-sm ${
-                  active
+                className={`min-h-[42px] shrink-0 rounded-full px-5 text-xs font-bold transition sm:text-sm ${active
                     ? "bg-[#064E42] text-white shadow-xs"
                     : "border border-[#E6ECE9] bg-white text-[#151515] hover:border-[#087A58] hover:bg-[#EAF7F1]"
-                }`}
+                  }`}
               >
                 {cat.shortName}
               </button>

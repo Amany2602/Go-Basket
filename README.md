@@ -47,7 +47,7 @@ Go-Basket/
 │   └── images/
 │       ├── categories/          # Category showcase cards
 │       ├── hero-products/       # Transparent-background PNG cutouts for animated hero stage
-│       └── products/            # Studio product imagery across all 10 categories
+│       └── products/            # Studio product imagery across all 12 categories
 ├── src/
 │   ├── app/
 │   │   ├── api/orders/notify/   # Node.js serverless handler (Nodemailer HTML order email dispatch)

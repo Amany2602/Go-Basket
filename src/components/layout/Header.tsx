@@ -297,11 +297,10 @@ export function Header() {
           >
             <Link
               href="/shop"
-              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-                pathname === "/shop"
+              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${pathname === "/shop"
                   ? "bg-[#EAF7F1] text-[#064E42]"
                   : "text-[#151515] hover:text-[#087A58]"
-              }`}
+                }`}
             >
               Shop
             </Link>
@@ -323,11 +322,10 @@ export function Header() {
                       key={cat.slug}
                       href={`/categories/${cat.slug}`}
                       onClick={() => setCatDropdownOpen(false)}
-                      className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition ${
-                        cat.slug === "liquor"
+                      className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition ${cat.slug === "liquor"
                           ? "bg-[#EAF7F1] text-[#064E42] hover:bg-[#B8E3D2]"
                           : "text-[#151515] hover:bg-[#F7F8F7]"
-                      }`}
+                        }`}
                     >
                       <span>{cat.name}</span>
                     </Link>
@@ -344,11 +342,10 @@ export function Header() {
             </Link>
             <Link
               href="/categories/grocery"
-              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-                pathname === "/categories/grocery"
+              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${pathname === "/categories/grocery"
                   ? "bg-[#EAF7F1] text-[#064E42]"
                   : "text-[#151515] hover:text-[#087A58]"
-              }`}
+                }`}
             >
               Grocery
             </Link>
@@ -356,16 +353,14 @@ export function Header() {
             {/* Featured Liquor Nav Destination */}
             <Link
               href="/categories/liquor"
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition ${
-                pathname === "/categories/liquor"
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition ${pathname === "/categories/liquor"
                   ? "border-[#087A58] bg-[#087A58] text-white"
                   : "border-[#B8E3D2] bg-[#EAF7F1] text-[#064E42] hover:border-[#087A58] hover:bg-[#B8E3D2]/60"
-              }`}
+                }`}
             >
               <Wine
-                className={`h-3.5 w-3.5 ${
-                  pathname === "/categories/liquor" ? "text-[#A6F45B]" : "text-[#087A58]"
-                }`}
+                className={`h-3.5 w-3.5 ${pathname === "/categories/liquor" ? "text-[#A6F45B]" : "text-[#087A58]"
+                  }`}
                 aria-hidden="true"
               />
               <span>Liquor</span>
@@ -373,21 +368,19 @@ export function Header() {
 
             <Link
               href="/categories/bakery"
-              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-                pathname === "/categories/bakery"
+              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${pathname === "/categories/bakery"
                   ? "bg-[#EAF7F1] text-[#064E42]"
                   : "text-[#151515] hover:text-[#087A58]"
-              }`}
+                }`}
             >
               Bakery
             </Link>
             <Link
               href="/categories/fast-food"
-              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
-                pathname === "/categories/fast-food"
+              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${pathname === "/categories/fast-food"
                   ? "bg-[#EAF7F1] text-[#064E42]"
                   : "text-[#151515] hover:text-[#087A58]"
-              }`}
+                }`}
             >
               Fast Food
             </Link>

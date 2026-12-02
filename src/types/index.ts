@@ -3,6 +3,7 @@ export type LocaleCode = "en" | "ne" | "mai";
 export type CategorySlug =
   | "liquor"
   | "grocery"
+  | "produce-veg"
   | "snacks"
   | "chocolates-sweets"
   | "bakery"
@@ -10,7 +11,8 @@ export type CategorySlug =
   | "beverages"
   | "personal-care"
   | "daily-essentials"
-  | "spices-puja";
+  | "spices-puja"
+  | "convenience";
 
 export interface Category {
   slug: CategorySlug;
