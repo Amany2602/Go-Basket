@@ -18,14 +18,14 @@ interface HeroProductItem {
 
 const HERO_PRODUCTS: HeroProductItem[] = [
   {
-    id: "prod-tomatoes",
-    name: "Red Vine Tomatoes",
-    categoryLabel: "Fresh Grocery",
-    price: 90,
-    image: "/images/hero-products/tomatoes.png",
+    id: "prod-current-sticks",
+    name: "Current Sticks",
+    categoryLabel: "Snacks & Noodles",
+    price: 50,
+    image: "/images/hero-products/current.png",
     floatClass: "animate-hero-float-a",
-    sizeClass: "h-28 w-28 sm:h-36 sm:w-36 lg:h-40 lg:w-40",
-    href: "/products/prod-tomatoes",
+    sizeClass: "h-28 w-24 sm:h-36 sm:w-28 lg:h-40 lg:w-32",
+    href: "/products/prod-current-sticks",
   },
   {
     id: "prod-liquor-whisky",
@@ -58,14 +58,14 @@ const HERO_PRODUCTS: HeroProductItem[] = [
     href: "/products/prod-farm-eggs",
   },
   {
-    id: "prod-mango-lassi",
-    name: "Fresh Mangoes",
-    categoryLabel: "Fruits & Chilled",
-    price: 120,
-    image: "/images/hero-products/mango.png",
+    id: "prod-pepsi-cold-drink",
+    name: "Pepsi Chilled",
+    categoryLabel: "Drinks & Tea",
+    price: 50,
+    image: "/images/hero-products/pepsi.png",
     floatClass: "animate-hero-float-b",
-    sizeClass: "h-20 w-32 sm:h-24 sm:w-40 lg:h-28 lg:w-44",
-    href: "/products/prod-mango-lassi",
+    sizeClass: "h-32 w-16 sm:h-40 sm:w-20 lg:h-44 lg:w-24",
+    href: "/products/prod-pepsi-cold-drink",
   },
 ];
 

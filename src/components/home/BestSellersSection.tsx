@@ -15,7 +15,7 @@ type BestSellerTabId =
   | "wine"
   | "grocery"
   | "spices-puja"
-  | "produce-veg"
+  | "daily-essentials"
   | "snacks";
 
 const BEST_SELLER_TABS: readonly { id: BestSellerTabId; label: string; isLiquor?: boolean }[] = [
@@ -26,9 +26,9 @@ const BEST_SELLER_TABS: readonly { id: BestSellerTabId; label: string; isLiquor?
   { id: "vodka", label: "Vodka", isLiquor: true },
   { id: "wine", label: "Wine", isLiquor: true },
   { id: "grocery", label: "Rice & Dal" },
-  { id: "produce-veg", label: "Produce" },
   { id: "spices-puja", label: "Spices" },
   { id: "snacks", label: "Noodles & Snacks" },
+  { id: "daily-essentials", label: "Home & Care" },
 ];
 
 export function BestSellersSection() {

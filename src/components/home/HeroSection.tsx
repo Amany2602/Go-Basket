@@ -6,8 +6,8 @@ import { BUSINESS_CONFIG } from "@/config/business";
 import { formatNPR } from "@/lib/format";
 
 export function HeroSection() {
-  const featuredPrice = 1325;
-  const featuredOriginal = 1390;
+  const featuredPrice = 220;
+  const featuredOriginal = 240;
 
   return (
     <section className="mx-auto max-w-7xl px-4 pt-4 sm:px-6">
@@ -78,7 +78,7 @@ export function HeroSection() {
                 />
               </div>
               <p className="text-sm font-bold text-[#151515]">
-                Lal Qilla Basmati Rice (5 kg)
+                Long Basmati Rice (1 kg)
               </p>
               <div className="mt-1 flex items-baseline justify-between">
                 <span className="tabular-nums text-base font-extrabold text-[#064E42]">

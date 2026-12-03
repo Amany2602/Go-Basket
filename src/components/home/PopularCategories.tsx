@@ -24,8 +24,8 @@ export function PopularCategories() {
         </Link>
       </div>
 
-      {/* 12 Pastel Category Cards in clean 6x2 Grid */}
-      <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
+      {/* 10 Pastel Category Cards in balanced 5x2 Grid */}
+      <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
         {categories.map((cat) => {
           const itemCount = PRODUCTS.filter((p) => p.category === cat.slug).length;
           return (

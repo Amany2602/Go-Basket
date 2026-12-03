@@ -3,15 +3,13 @@ export type LocaleCode = "en" | "ne" | "mai";
 export type CategorySlug =
   | "liquor"
   | "grocery"
-  | "produce-veg"
+  | "spices-puja"
   | "snacks"
   | "chocolates-sweets"
   | "bakery"
   | "fast-food"
   | "beverages"
-  | "personal-care"
   | "daily-essentials"
-  | "spices-puja"
   | "convenience";
 
 export interface Category {
