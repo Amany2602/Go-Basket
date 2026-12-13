@@ -58,10 +58,14 @@ export function CatalogExplorer({
     });
 
     if (sortBy === "price-asc") {
-      return [...matches].sort((a, b) => a.price - b.price);
+      return [...matches].sort(
+        (a, b) => (a.variants?.[0]?.price ?? a.price) - (b.variants?.[0]?.price ?? b.price)
+      );
     }
     if (sortBy === "price-desc") {
-      return [...matches].sort((a, b) => b.price - a.price);
+      return [...matches].sort(
+        (a, b) => (b.variants?.[0]?.price ?? b.price) - (a.variants?.[0]?.price ?? a.price)
+      );
     }
     if (sortBy === "name-asc") {
       return [...matches].sort((a, b) => a.name.localeCompare(b.name));
@@ -74,7 +78,7 @@ export function CatalogExplorer({
       <nav aria-label="Breadcrumb" className="mb-4 text-xs text-[#777777]">
         <ol className="flex items-center gap-2">
           <li>
-            <Link href="/" className="hover:text-[#087A58] hover:underline">
+            <Link href="/" className="hover:text-[#FF3F5D] hover:underline">
               Home
             </Link>
           </li>
@@ -92,7 +96,7 @@ export function CatalogExplorer({
             {subheading}
           </p>
         </div>
-        <p className="text-xs font-bold text-[#087A58] sm:text-sm" aria-live="polite">
+        <p className="text-xs font-bold text-[#FF3F5D] sm:text-sm" aria-live="polite">
           Showing {filteredProducts.length}{" "}
           {filteredProducts.length === 1 ? "product" : "products"}
         </p>
@@ -109,8 +113,8 @@ export function CatalogExplorer({
             onClick={() => setSelectedCategory("all")}
             aria-pressed={selectedCategory === "all"}
             className={`min-h-[42px] shrink-0 rounded-full px-5 text-xs font-bold transition sm:text-sm ${selectedCategory === "all"
-                ? "bg-[#064E42] text-white shadow-xs"
-                : "border border-[#E6ECE9] bg-white text-[#151515] hover:border-[#087A58] hover:bg-[#EAF7F1]"
+                ? "bg-[#C92343] text-white shadow-xs"
+                : "border border-[#E6ECE9] bg-white text-[#151515] hover:border-[#FF3F5D] hover:bg-[#FFF0F2]"
               }`}
           >
             All Products
@@ -124,8 +128,8 @@ export function CatalogExplorer({
                 onClick={() => setSelectedCategory(cat.slug)}
                 aria-pressed={active}
                 className={`min-h-[42px] shrink-0 rounded-full px-5 text-xs font-bold transition sm:text-sm ${active
-                    ? "bg-[#064E42] text-white shadow-xs"
-                    : "border border-[#E6ECE9] bg-white text-[#151515] hover:border-[#087A58] hover:bg-[#EAF7F1]"
+                    ? "bg-[#C92343] text-white shadow-xs"
+                    : "border border-[#E6ECE9] bg-white text-[#151515] hover:border-[#FF3F5D] hover:bg-[#FFF0F2]"
                   }`}
               >
                 {cat.shortName}
@@ -150,13 +154,13 @@ export function CatalogExplorer({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search items by name, subcategory, or category..."
-            className="h-11 w-full rounded-full border border-[#E6ECE9] bg-white pr-10 pl-10 text-sm text-[#151515] placeholder:text-[#777777] focus:border-[#087A58]"
+            className="h-11 w-full rounded-full border border-[#E6ECE9] bg-white pr-10 pl-10 text-sm text-[#151515] placeholder:text-[#777777] focus:border-[#FF3F5D]"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full p-1.5 text-[#777777] hover:bg-[#EAF7F1]"
+              className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full p-1.5 text-[#777777] hover:bg-[#FFF0F2]"
               aria-label="Clear filter search"
             >
               <X className="h-4 w-4" aria-hidden="true" />
@@ -170,13 +174,13 @@ export function CatalogExplorer({
               type="checkbox"
               checked={onlyAvailable}
               onChange={(e) => setOnlyAvailable(e.target.checked)}
-              className="h-4 w-4 accent-[#087A58]"
+              className="h-4 w-4 accent-[#FF3F5D]"
             />
             <span>Available only</span>
           </label>
 
           <div className="flex items-center gap-2">
-            <SlidersHorizontal className="h-4 w-4 text-[#087A58]" aria-hidden="true" />
+            <SlidersHorizontal className="h-4 w-4 text-[#FF3F5D]" aria-hidden="true" />
             <label htmlFor="catalog-sort" className="visually-hidden">
               Sort products
             </label>
@@ -202,7 +206,7 @@ export function CatalogExplorer({
           ))}
         </div>
       ) : (
-        <div className="rounded-3xl border border-[#E6ECE9] bg-[#EAF7F1] px-6 py-14 text-center">
+        <div className="rounded-3xl border border-[#E6ECE9] bg-[#FFF0F2] px-6 py-14 text-center">
           <h2 className="mb-2 text-lg font-extrabold text-[#151515]">
             No matching products found
           </h2>
@@ -216,7 +220,7 @@ export function CatalogExplorer({
               setOnlyAvailable(false);
               setSelectedCategory("all");
             }}
-            className="inline-flex min-h-[44px] items-center rounded-full bg-[#064E42] px-6 text-sm font-bold text-white hover:bg-[#087A58]"
+            className="inline-flex min-h-[44px] items-center rounded-full bg-[#C92343] px-6 text-sm font-bold text-white hover:bg-[#FF3F5D]"
           >
             Reset Filters
           </button>

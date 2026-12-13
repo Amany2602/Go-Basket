@@ -63,14 +63,14 @@ export function buildVendorOrderEmailHtml(payload: OrderEmailPayload): string {
                   <img src="${imageUrl}" alt="${safeLabel}" width="52" height="52" style="display:block;width:52px;height:52px;object-fit:cover;border-radius:8px;border:1px solid #e6ece9;" />
                 </td>
                 <td style="vertical-align:middle;">
-                  <a href="${productUrl}" style="color:#064e42;font-weight:700;text-decoration:none;font-size:14px;">${safeLabel}</a>
+                  <a href="${productUrl}" style="color:#C92343;font-weight:700;text-decoration:none;font-size:14px;">${safeLabel}</a>
                 </td>
               </tr>
             </table>
           </td>
           <td style="padding:12px;border-bottom:1px solid #e6ece9;text-align:center;font-size:14px;color:#151515;">${item.quantity}</td>
           <td style="padding:12px;border-bottom:1px solid #e6ece9;text-align:right;font-size:14px;color:#151515;">${escapeHtml(formatNPR(item.price))}</td>
-          <td style="padding:12px;border-bottom:1px solid #e6ece9;text-align:right;font-size:14px;font-weight:700;color:#064e42;">${escapeHtml(formatNPR(lineTotal))}</td>
+          <td style="padding:12px;border-bottom:1px solid #e6ece9;text-align:right;font-size:14px;font-weight:700;color:#C92343;">${escapeHtml(formatNPR(lineTotal))}</td>
         </tr>`;
     })
     .join("");
@@ -84,14 +84,14 @@ export function buildVendorOrderEmailHtml(payload: OrderEmailPayload): string {
 <body style="margin:0;padding:24px;background-color:#f7f8f7;font-family:Arial,Helvetica,sans-serif;color:#151515;">
   <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:680px;margin:0 auto;background-color:#ffffff;border:1px solid #e6ece9;border-radius:16px;overflow:hidden;">
     <tr>
-      <td style="background-color:#087a58;padding:24px 28px;color:#ffffff;">
-        <p style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#a6f45b;">
+      <td style="background-color:#FF3F5D;padding:24px 28px;color:#ffffff;">
+        <p style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#FFE1E6;">
           ${escapeHtml(BUSINESS_CONFIG.brandName)} • ${escapeHtml(BUSINESS_CONFIG.location.city)}
         </p>
         <h1 style="margin:0;font-size:22px;font-weight:800;">
           New Order #${safeOrderId}
         </h1>
-        <p style="margin:6px 0 0;font-size:13px;color:#eaf7f1;">
+        <p style="margin:6px 0 0;font-size:13px;color:#FFF0F2;">
           Placed on ${safeTime}
         </p>
       </td>
@@ -102,7 +102,7 @@ export function buildVendorOrderEmailHtml(payload: OrderEmailPayload): string {
           Hey, you received a new order from <strong>${safeName}</strong>.
         </p>
 
-        <h2 style="margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:0.05em;color:#064e42;">
+        <h2 style="margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:0.05em;color:#C92343;">
           Customer Profile
         </h2>
         <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:24px;border:1px solid #e6ece9;border-radius:10px;border-collapse:collapse;">
@@ -128,7 +128,7 @@ export function buildVendorOrderEmailHtml(payload: OrderEmailPayload): string {
               ${
                 cleanLocation
                   ? locationIsLink
-                    ? `<a href="${safeLocation}" style="color:#087a58;font-weight:700;">Open Google Maps Pin</a><br /><span style="font-size:12px;color:#5e6461;">${safeLocation}</span>`
+                    ? `<a href="${safeLocation}" style="color:#FF3F5D;font-weight:700;">Open Google Maps Pin</a><br /><span style="font-size:12px;color:#5e6461;">${safeLocation}</span>`
                     : `<span style="color:#151515;">${safeLocation}</span>`
                   : `<span style="color:#777777;">Not provided</span>`
               }
@@ -144,16 +144,16 @@ export function buildVendorOrderEmailHtml(payload: OrderEmailPayload): string {
           }
         </table>
 
-        <h2 style="margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:0.05em;color:#064e42;">
+        <h2 style="margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:0.05em;color:#C92343;">
           Itemized Order
         </h2>
         <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #e6ece9;border-collapse:collapse;">
           <thead>
-            <tr style="background-color:#eaf7f1;">
-              <th align="left" style="padding:10px 12px;font-size:12px;text-transform:uppercase;color:#064e42;">Product</th>
-              <th align="center" style="padding:10px 12px;font-size:12px;text-transform:uppercase;color:#064e42;">Qty</th>
-              <th align="right" style="padding:10px 12px;font-size:12px;text-transform:uppercase;color:#064e42;">Unit Price</th>
-              <th align="right" style="padding:10px 12px;font-size:12px;text-transform:uppercase;color:#064e42;">Total</th>
+            <tr style="background-color:#FFF0F2;">
+              <th align="left" style="padding:10px 12px;font-size:12px;text-transform:uppercase;color:#C92343;">Product</th>
+              <th align="center" style="padding:10px 12px;font-size:12px;text-transform:uppercase;color:#C92343;">Qty</th>
+              <th align="right" style="padding:10px 12px;font-size:12px;text-transform:uppercase;color:#C92343;">Unit Price</th>
+              <th align="right" style="padding:10px 12px;font-size:12px;text-transform:uppercase;color:#C92343;">Total</th>
             </tr>
           </thead>
           <tbody>
@@ -168,13 +168,13 @@ export function buildVendorOrderEmailHtml(payload: OrderEmailPayload): string {
           </tr>
           <tr>
             <td align="right" style="padding:4px 0;font-size:14px;color:#5e6461;">Delivery Fee:</td>
-            <td align="right" style="padding:4px 0;width:140px;font-size:14px;font-weight:600;color:#087a58;">${
+            <td align="right" style="padding:4px 0;width:140px;font-size:14px;font-weight:600;color:#FF3F5D;">${
               deliveryFee === 0 ? "Free" : escapeHtml(formatNPR(deliveryFee))
             }</td>
           </tr>
           <tr>
-            <td align="right" style="padding:10px 0 0;border-top:2px solid #e6ece9;font-size:16px;font-weight:800;color:#064e42;">Grand Total:</td>
-            <td align="right" style="padding:10px 0 0;border-top:2px solid #e6ece9;width:140px;font-size:16px;font-weight:800;color:#064e42;">${escapeHtml(formatNPR(total))}</td>
+            <td align="right" style="padding:10px 0 0;border-top:2px solid #e6ece9;font-size:16px;font-weight:800;color:#C92343;">Grand Total:</td>
+            <td align="right" style="padding:10px 0 0;border-top:2px solid #e6ece9;width:140px;font-size:16px;font-weight:800;color:#C92343;">${escapeHtml(formatNPR(total))}</td>
           </tr>
         </table>
       </td>

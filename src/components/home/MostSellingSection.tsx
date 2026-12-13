@@ -19,7 +19,7 @@ export function MostSellingSection() {
         </div>
         <Link
           href="/shop"
-          className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#151515] pr-1.5 pl-4 text-xs font-bold text-white transition hover:bg-[#064E42] sm:text-sm"
+          className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#151515] pr-1.5 pl-4 text-xs font-bold text-white transition hover:bg-[#C92343] sm:text-sm"
         >
           <span>Show All</span>
           <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#151515]">

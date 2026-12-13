@@ -20,13 +20,13 @@ export function ToastContainer() {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className="pointer-events-auto flex items-center justify-between gap-3 rounded-2xl border border-[#B8E3D2] bg-[#064E42] px-4 py-3 text-sm font-medium text-white shadow-xl transition-all duration-200"
+            className="pointer-events-auto flex items-center justify-between gap-3 rounded-2xl border border-[#FFD1DA] bg-[#C92343] px-4 py-3 text-sm font-medium text-white shadow-xl transition-all duration-200"
           >
             <div className="flex items-center gap-2.5">
               {toast.tone === "success" ? (
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#A6F45B]" aria-hidden="true" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#FFE1E6]" aria-hidden="true" />
               ) : (
-                <Info className="h-4 w-4 shrink-0 text-[#A6F45B]" aria-hidden="true" />
+                <Info className="h-4 w-4 shrink-0 text-[#FFE1E6]" aria-hidden="true" />
               )}
               <span>{toast.text}</span>
             </div>

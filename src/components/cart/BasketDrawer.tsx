@@ -78,16 +78,16 @@ export function BasketDrawer() {
     >
       <div className="flex h-full flex-col">
         {/* Drawer Header */}
-        <div className="flex items-center justify-between border-b border-[#075C49] bg-[#087A58] px-5 py-4 text-white">
+        <div className="flex items-center justify-between border-b border-[#E92F50] bg-[#FF3F5D] px-5 py-4 text-white">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#A6F45B] text-[#064E42]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFE1E6] text-[#C92343]">
               <ShoppingBasket className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
               <h1 id="basket-drawer-title" className="text-base font-bold text-white">
                 {copy.basket.title}
               </h1>
-              <p className="text-xs text-[#EAF7F1]">
+              <p className="text-xs text-[#FFF0F2]">
                 {totalItems} {totalItems === 1 ? "item" : "items"} in basket
               </p>
             </div>
@@ -96,7 +96,7 @@ export function BasketDrawer() {
           <button
             type="button"
             onClick={closeDrawer}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-[#064E42] text-white hover:bg-white/15"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-[#C92343] text-white hover:bg-white/15"
             aria-label="Close shopping basket"
           >
             <X className="h-5 w-5" aria-hidden="true" />
@@ -107,7 +107,7 @@ export function BasketDrawer() {
         <div className="flex-1 overflow-y-auto px-5 py-4">
           {items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center py-12 text-center">
-              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#EAF7F1] text-[#087A58]">
+              <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#FFF0F2] text-[#FF3F5D]">
                 <ShoppingBasket className="h-8 w-8" aria-hidden="true" />
               </div>
               <h2 className="mb-2 text-lg font-extrabold text-[#151515]">
@@ -119,7 +119,7 @@ export function BasketDrawer() {
               <Link
                 href="/shop"
                 onClick={closeDrawer}
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#064E42] px-6 text-sm font-bold text-white hover:bg-[#087A58]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#C92343] px-6 text-sm font-bold text-white hover:bg-[#FF3F5D]"
               >
                 <span>{copy.nav.continueShopping}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -130,7 +130,7 @@ export function BasketDrawer() {
               <div className="flex justify-end">
                 <button
                   type="button"
-                  onClick={clearBasket}
+                  onClick={() => clearBasket()}
                   className="text-xs font-semibold text-[#777777] underline hover:text-[#C62828]"
                 >
                   {copy.basket.clearBasket}
@@ -151,7 +151,7 @@ export function BasketDrawer() {
                           <Link
                             href={`/products/${item.productId}`}
                             onClick={closeDrawer}
-                            className="line-clamp-2 text-sm font-bold text-[#151515] hover:text-[#087A58]"
+                            className="line-clamp-2 text-sm font-bold text-[#151515] hover:text-[#FF3F5D]"
                           >
                             {item.name}
                           </Link>
@@ -162,7 +162,7 @@ export function BasketDrawer() {
                         <button
                           type="button"
                           onClick={() => removeItem(item.key)}
-                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#777777] hover:bg-[#EAF7F1] hover:text-[#C62828]"
+                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#777777] hover:bg-[#FFF0F2] hover:text-[#C62828]"
                           aria-label={`${copy.product.removeItem}: ${item.name}`}
                         >
                           <Trash2 className="h-4 w-4" aria-hidden="true" />
@@ -170,7 +170,7 @@ export function BasketDrawer() {
                       </div>
 
                       <div className="mt-2 flex items-center justify-between gap-2">
-                        <div className="inline-flex min-h-[38px] items-center rounded-full bg-[#064E42] px-1 text-white">
+                        <div className="inline-flex min-h-[38px] items-center rounded-full bg-[#C92343] px-1 text-white">
                           <button
                             type="button"
                             onClick={() => updateQuantity(item.key, item.quantity - 1)}
@@ -216,7 +216,7 @@ export function BasketDrawer() {
               </div>
               <div className="flex justify-between text-[#777777]">
                 <dt>{copy.basket.deliveryFee}</dt>
-                <dd className="tabular-nums font-semibold text-[#087A58]">
+                <dd className="tabular-nums font-semibold text-[#FF3F5D]">
                   {deliveryFee === 0 ? copy.basket.freeDelivery : formatNPR(deliveryFee)}
                 </dd>
               </div>
@@ -230,7 +230,7 @@ export function BasketDrawer() {
               <Link
                 href="/checkout"
                 onClick={closeDrawer}
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#064E42] px-5 text-sm font-bold text-white transition hover:bg-[#087A58]"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#C92343] px-5 text-sm font-bold text-white transition hover:bg-[#FF3F5D]"
               >
                 <span>{copy.basket.proceedToCheckout}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -238,7 +238,7 @@ export function BasketDrawer() {
               <Link
                 href="/shop"
                 onClick={closeDrawer}
-                className="inline-flex min-h-[42px] w-full items-center justify-center rounded-full border border-[#E6ECE9] bg-[#F7F8F7] px-4 text-xs font-bold text-[#151515] hover:bg-[#EAF7F1]"
+                className="inline-flex min-h-[42px] w-full items-center justify-center rounded-full border border-[#E6ECE9] bg-[#F7F8F7] px-4 text-xs font-bold text-[#151515] hover:bg-[#FFF0F2]"
               >
                 {copy.nav.continueShopping}
               </Link>

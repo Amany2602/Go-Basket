@@ -14,7 +14,6 @@ import { calculateDeliveryFee } from "@/lib/format";
 import { isProductPurchasable } from "@/data/products";
 import type { BasketItem, Product, ProductVariant } from "@/types";
 
-const STORAGE_KEY = "gobasket_cart_v1";
 const EMPTY_ITEMS: BasketItem[] = [];
 
 export interface ToastMessage {
@@ -36,7 +35,7 @@ interface BasketContextValue {
   addItem: (product: Product, variant?: ProductVariant, qty?: number) => void;
   updateQuantity: (key: string, nextQty: number) => void;
   removeItem: (key: string) => void;
-  clearBasket: () => void;
+  clearBasket: (announce?: boolean) => void;
   getItemQuantity: (productId: string, variantId?: string) => number;
   toasts: ToastMessage[];
   dismissToast: (id: string) => void;
@@ -50,64 +49,22 @@ export function buildBasketKey(productId: string, variantId?: string): string {
   return variantId ? `${productId}::${variantId}` : productId;
 }
 
-let cachedRaw: string | null = null;
 let cachedParsed: BasketItem[] = EMPTY_ITEMS;
 const listeners = new Set<() => void>();
 
 function readBasketSnapshot(): BasketItem[] {
-  if (typeof window === "undefined") return EMPTY_ITEMS;
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw === cachedRaw) return cachedParsed;
-    cachedRaw = raw;
-    if (!raw) {
-      cachedParsed = EMPTY_ITEMS;
-      return cachedParsed;
-    }
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) {
-      cachedParsed = parsed.filter(
-        (entry): entry is BasketItem =>
-          Boolean(entry) &&
-          typeof entry.key === "string" &&
-          typeof entry.productId === "string" &&
-          typeof entry.name === "string" &&
-          typeof entry.price === "number" &&
-          entry.price >= 0 &&
-          typeof entry.quantity === "number" &&
-          entry.quantity > 0
-      );
-      return cachedParsed;
-    }
-  } catch {
-    // Ignore malformed storage entries
-  }
-  cachedParsed = EMPTY_ITEMS;
   return cachedParsed;
 }
 
 function writeBasketSnapshot(nextItems: BasketItem[]) {
-  if (typeof window === "undefined") return;
-  try {
-    const raw = JSON.stringify(nextItems);
-    cachedRaw = raw;
-    cachedParsed = nextItems;
-    window.localStorage.setItem(STORAGE_KEY, raw);
-  } catch {
-    // Ignore storage quota errors
-  }
+  cachedParsed = nextItems;
   listeners.forEach((cb) => cb());
 }
 
 function subscribeBasket(callback: () => void) {
   listeners.add(callback);
-  const onStorage = (e: StorageEvent) => {
-    if (e.key === STORAGE_KEY) callback();
-  };
-  window.addEventListener("storage", onStorage);
   return () => {
     listeners.delete(callback);
-    window.removeEventListener("storage", onStorage);
   };
 }
 
@@ -245,9 +202,9 @@ export function BasketProvider({ children }: { children: React.ReactNode }) {
     [announceStatus]
   );
 
-  const clearBasket = useCallback(() => {
+  const clearBasket = useCallback((announce = true) => {
     writeBasketSnapshot([]);
-    announceStatus("Basket cleared", "info");
+    if (announce) announceStatus("Basket cleared", "info");
   }, [announceStatus]);
 
   const getItemQuantity = useCallback(

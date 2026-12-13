@@ -22,7 +22,7 @@ export function ProductImage({
   if (failed || !src) {
     return (
       <div
-        className={`flex h-full w-full flex-col items-center justify-center bg-[#F7F8F7] text-[#087A58]/60 ${className}`}
+        className={`flex h-full w-full flex-col items-center justify-center bg-[#F7F8F7] text-[#FF3F5D]/60 ${className}`}
         role="img"
         aria-label={alt}
       >
@@ -41,9 +41,9 @@ export function ProductImage({
       fill
       loading={priority ? "eager" : "lazy"}
       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-      priority={priority}
+      fetchPriority={priority ? "high" : "auto"}
       onError={() => setFailed(true)}
-      className={`object-contain p-1.5 ${className}`}
+      className={`object-contain p-2 transition-transform duration-500 ${className}`}
     />
   );
 }

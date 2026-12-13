@@ -50,6 +50,7 @@ const INITIAL_FORM: CheckoutFormData = {
   landmark: "",
   instructions: "",
   locationLink: "",
+  adultAgeConfirmed: false,
 };
 
 const SUBMIT_DEBOUNCE_MS = 3000;
@@ -64,7 +65,7 @@ function validateField(key: FieldKey, value: string): string {
     if (!v) return "Please enter your mobile number.";
     const digits = v.replace(/[^\d]/g, "");
     const localDigits = digits.startsWith("977") ? digits.slice(3) : digits;
-    if (!/^9[678]\d{8}$/.test(localDigits) && digits.length < 10) {
+    if (!/^9[678]\d{8}$/.test(localDigits)) {
       return "Enter a valid 10-digit Nepalese mobile number (e.g., 98XXXXXXXX).";
     }
   }
@@ -104,6 +105,7 @@ export function CheckoutView() {
   const [honeypot, setHoneypot] = useState("");
   const [touched, setTouched] = useState<Partial<Record<FieldKey, boolean>>>({});
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
+  const [adultAgeError, setAdultAgeError] = useState(false);
 
   const [geoStatus, setGeoStatus] = useState<
     "idle" | "locating" | "captured" | "denied" | "unsupported"
@@ -128,6 +130,7 @@ export function CheckoutView() {
   const addressRef = useRef<HTMLInputElement>(null);
   const landmarkRef = useRef<HTMLInputElement>(null);
   const locationRef = useRef<HTMLInputElement>(null);
+  const adultAgeRef = useRef<HTMLInputElement>(null);
 
   const eligibleItems = useMemo(
     () =>
@@ -137,6 +140,9 @@ export function CheckoutView() {
           (item.category !== "liquor" && !item.restrictedCategory)
       ),
     [items]
+  );
+  const hasAdultItems = eligibleItems.some(
+    (item) => item.category === "liquor" || item.restrictedCategory
   );
 
   const liveMessagePreview = useMemo(() => {
@@ -207,6 +213,13 @@ export function CheckoutView() {
     e.preventDefault();
     if (eligibleItems.length === 0) return;
 
+    if (hasAdultItems && !form.adultAgeConfirmed) {
+      setAdultAgeError(true);
+      adultAgeRef.current?.focus();
+      announceStatus(`Please confirm you are at least ${BUSINESS_CONFIG.compliance.liquorMinimumAge} to order adult beverages.`, "warning");
+      return;
+    }
+
     // Honeypot & duplicate submission debounce guard
     if (honeypot.trim().length > 0) return;
     const now = Date.now();
@@ -268,6 +281,7 @@ export function CheckoutView() {
       landmark: sanitizeText(form.landmark, 200),
       instructions: sanitizeNotes(form.instructions, 400),
       locationLink: sanitizeLocationInput(form.locationLink),
+      adultAgeConfirmed: hasAdultItems && form.adultAgeConfirmed === true,
     };
 
     const orderId = generateOrderId();
@@ -298,6 +312,8 @@ export function CheckoutView() {
       emailNotice: "pending",
     });
     announceStatus(copy.checkout.whatsappGuidanceTitle, "info");
+    // Treat handoff to WhatsApp as the order placement point and start a fresh basket.
+    clearBasket(false);
 
     // 1. Trigger automated serverless vendor email simultaneously (never blocks WhatsApp)
     fetch("/api/orders/notify", {
@@ -358,8 +374,8 @@ export function CheckoutView() {
   if (eligibleItems.length === 0 && !preparedOrder) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-14 text-center sm:px-6">
-        <div className="rounded-3xl border border-[#E6ECE9] bg-[#EAF7F1] px-6 py-12 shadow-xs">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#087A58] text-white">
+        <div className="rounded-3xl border border-[#E6ECE9] bg-[#FFF0F2] px-6 py-12 shadow-xs">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#FF3F5D] text-white">
             <ShoppingBasket className="h-8 w-8" aria-hidden="true" />
           </div>
           <h1 className="mb-2 text-2xl font-extrabold text-[#151515]">
@@ -370,7 +386,7 @@ export function CheckoutView() {
           </p>
           <Link
             href="/shop"
-            className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#064E42] px-7 text-sm font-bold text-white hover:bg-[#087A58]"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#C92343] px-7 text-sm font-bold text-white hover:bg-[#FF3F5D]"
           >
             <span>{copy.nav.continueShopping}</span>
           </Link>
@@ -385,8 +401,8 @@ export function CheckoutView() {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
       <nav aria-label="Checkout progress" className="mb-8">
         <ol className="flex flex-wrap items-center gap-2 text-xs font-bold sm:gap-3 sm:text-sm">
-          <li className="inline-flex items-center gap-2 rounded-full bg-[#EAF7F1] px-3.5 py-1.5 text-[#064E42]">
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#087A58] text-[11px] text-white">
+          <li className="inline-flex items-center gap-2 rounded-full bg-[#FFF0F2] px-3.5 py-1.5 text-[#C92343]">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#FF3F5D] text-[11px] text-white">
               1
             </span>
             <span>Shopping Basket</span>
@@ -396,9 +412,9 @@ export function CheckoutView() {
           </li>
           <li
             aria-current={!preparedOrder ? "step" : undefined}
-            className="inline-flex items-center gap-2 rounded-full bg-[#064E42] px-3.5 py-1.5 text-white"
+            className="inline-flex items-center gap-2 rounded-full bg-[#C92343] px-3.5 py-1.5 text-white"
           >
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#A6F45B] text-[11px] font-extrabold text-[#064E42]">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#FFE1E6] text-[11px] font-extrabold text-[#C92343]">
               2
             </span>
             <span>Delivery Details</span>
@@ -410,14 +426,14 @@ export function CheckoutView() {
             aria-current={preparedOrder ? "step" : undefined}
             className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 ${
               preparedOrder
-                ? "bg-[#A6F45B] text-[#064E42]"
+                ? "bg-[#FFE1E6] text-[#C92343]"
                 : "border border-[#E6ECE9] bg-white text-[#5E6461]"
             }`}
           >
             <span
               className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold ${
                 preparedOrder
-                  ? "bg-[#064E42] text-white"
+                  ? "bg-[#C92343] text-white"
                   : "bg-[#E6ECE9] text-[#151515]"
               }`}
             >
@@ -431,7 +447,7 @@ export function CheckoutView() {
       <div className="mb-6">
         <Link
           href="/shop"
-          className="mb-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#087A58] hover:underline"
+          className="mb-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#FF3F5D] hover:underline"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Continue shopping</span>
@@ -447,12 +463,12 @@ export function CheckoutView() {
       {preparedOrder && (
         <section
           aria-live="polite"
-          className="mb-8 rounded-3xl border-2 border-[#087A58] bg-[#EAF7F1] p-5 sm:p-6"
+          className="mb-8 rounded-3xl border-2 border-[#FF3F5D] bg-[#FFF0F2] p-5 sm:p-6"
         >
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 text-sm font-extrabold text-[#064E42]">
-                <CheckCircle2 className="h-5 w-5 text-[#087A58]" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2 text-sm font-extrabold text-[#C92343]">
+                <CheckCircle2 className="h-5 w-5 text-[#FF3F5D]" aria-hidden="true" />
                 <span>
                   Order #{preparedOrder.orderId} — {copy.checkout.whatsappGuidanceTitle}
                 </span>
@@ -460,7 +476,7 @@ export function CheckoutView() {
               <p className="max-w-2xl text-sm leading-relaxed text-[#151515]">
                 {copy.checkout.whatsappGuidanceBody}
               </p>
-              <p className="text-xs font-medium text-[#064E42]">
+              <p className="text-xs font-medium text-[#C92343]">
                 {preparedOrder.emailNotice === "sent"
                   ? `Email alert sent automatically to ${BUSINESS_CONFIG.supportEmail}.`
                   : preparedOrder.emailNotice === "pending"
@@ -474,9 +490,9 @@ export function CheckoutView() {
                 href={preparedOrder.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#064E42] px-6 text-sm font-bold text-white hover:bg-[#087A58]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#C92343] px-6 text-sm font-bold text-white hover:bg-[#FF3F5D]"
               >
-                <MessageCircle className="h-4 w-4 text-[#A6F45B]" aria-hidden="true" />
+                <MessageCircle className="h-4 w-4 text-[#FFE1E6]" aria-hidden="true" />
                 <span>Open WhatsApp Again</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
@@ -484,9 +500,9 @@ export function CheckoutView() {
               {preparedOrder.emailUrl && (
                 <a
                   href={preparedOrder.emailUrl}
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#087A58]/30 bg-white px-5 text-xs font-bold text-[#064E42] hover:border-[#087A58]"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#FF3F5D]/30 bg-white px-5 text-xs font-bold text-[#C92343] hover:border-[#FF3F5D]"
                 >
-                  <Mail className="h-4 w-4 text-[#087A58]" aria-hidden="true" />
+                  <Mail className="h-4 w-4 text-[#FF3F5D]" aria-hidden="true" />
                   <span>Send via Email</span>
                 </a>
               )}
@@ -494,11 +510,11 @@ export function CheckoutView() {
               <button
                 type="button"
                 onClick={handleCopyMessage}
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#087A58]/30 bg-white px-4 text-xs font-bold text-[#064E42] hover:border-[#087A58]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#FF3F5D]/30 bg-white px-4 text-xs font-bold text-[#C92343] hover:border-[#FF3F5D]"
               >
                 {copiedMessage ? (
                   <>
-                    <Check className="h-4 w-4 text-[#087A58]" aria-hidden="true" />
+                    <Check className="h-4 w-4 text-[#FF3F5D]" aria-hidden="true" />
                     <span>Copied</span>
                   </>
                 ) : (
@@ -512,7 +528,7 @@ export function CheckoutView() {
               {eligibleItems.length > 0 && (
                 <button
                   type="button"
-                  onClick={clearBasket}
+                  onClick={() => clearBasket()}
                   className="inline-flex min-h-[46px] items-center rounded-full border border-[#E6ECE9] bg-white px-4 text-xs font-semibold text-[#5E6461] hover:text-[#151515]"
                 >
                   I&apos;ve Sent It — Clear Basket
@@ -572,7 +588,7 @@ export function CheckoutView() {
               className={`min-h-[48px] w-full rounded-xl border px-3.5 text-base text-[#151515] placeholder:text-[#777777] ${
                 errors.fullName
                   ? "border-[#C62828] bg-[#FFF5F5]"
-                  : "border-[#D4DDD8] bg-white focus:border-[#087A58]"
+                  : "border-[#D4DDD8] bg-white focus:border-[#FF3F5D]"
               }`}
             />
             {errors.fullName && (
@@ -613,7 +629,7 @@ export function CheckoutView() {
               className={`min-h-[48px] w-full rounded-xl border px-3.5 text-base text-[#151515] placeholder:text-[#777777] ${
                 errors.phone
                   ? "border-[#C62828] bg-[#FFF5F5]"
-                  : "border-[#D4DDD8] bg-white focus:border-[#087A58]"
+                  : "border-[#D4DDD8] bg-white focus:border-[#FF3F5D]"
               }`}
             />
             {errors.phone && (
@@ -645,7 +661,7 @@ export function CheckoutView() {
               className={`min-h-[48px] w-full rounded-xl border px-3.5 text-base text-[#151515] ${
                 errors.area
                   ? "border-[#C62828] bg-[#FFF5F5]"
-                  : "border-[#D4DDD8] bg-white focus:border-[#087A58]"
+                  : "border-[#D4DDD8] bg-white focus:border-[#FF3F5D]"
               }`}
             >
               {BUSINESS_CONFIG.delivery.zones.map((zone) => (
@@ -688,7 +704,7 @@ export function CheckoutView() {
               className={`min-h-[48px] w-full rounded-xl border px-3.5 text-base text-[#151515] placeholder:text-[#777777] ${
                 errors.address
                   ? "border-[#C62828] bg-[#FFF5F5]"
-                  : "border-[#D4DDD8] bg-white focus:border-[#087A58]"
+                  : "border-[#D4DDD8] bg-white focus:border-[#FF3F5D]"
               }`}
             />
             {errors.address && (
@@ -723,7 +739,7 @@ export function CheckoutView() {
               className={`min-h-[48px] w-full rounded-xl border px-3.5 text-base text-[#151515] placeholder:text-[#777777] ${
                 errors.landmark
                   ? "border-[#C62828] bg-[#FFF5F5]"
-                  : "border-[#D4DDD8] bg-white focus:border-[#087A58]"
+                  : "border-[#D4DDD8] bg-white focus:border-[#FF3F5D]"
               }`}
             />
             {errors.landmark && (
@@ -735,12 +751,12 @@ export function CheckoutView() {
           </div>
 
           {/* Client Live Location Capture (GPS + Manual Fallback) */}
-          <div className="space-y-2.5 rounded-2xl border border-[#B8E3D2] bg-[#EAF7F1]/70 p-4">
+          <div className="space-y-2.5 rounded-2xl border border-[#FFD1DA] bg-[#FFF0F2]/70 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <label
                   htmlFor="checkout-location"
-                  className="block text-sm font-bold text-[#064E42]"
+                  className="block text-sm font-bold text-[#C92343]"
                 >
                   Live Delivery Location Pin{" "}
                   <span className="text-xs font-normal text-[#5E6461]">(Optional)</span>
@@ -755,7 +771,7 @@ export function CheckoutView() {
                 onClick={handleCaptureLocation}
                 disabled={geoStatus === "locating"}
                 aria-label="Use my current location via browser GPS"
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#087A58] px-4 text-xs font-bold text-white transition hover:bg-[#064E42] disabled:opacity-65"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#FF3F5D] px-4 text-xs font-bold text-white transition hover:bg-[#C92343] disabled:opacity-65"
               >
                 {geoStatus === "locating" ? (
                   <>
@@ -764,7 +780,7 @@ export function CheckoutView() {
                   </>
                 ) : (
                   <>
-                    <Crosshair className="h-4 w-4 text-[#A6F45B]" aria-hidden="true" />
+                    <Crosshair className="h-4 w-4 text-[#FFE1E6]" aria-hidden="true" />
                     <span>Use My Current Location</span>
                   </>
                 )}
@@ -773,7 +789,7 @@ export function CheckoutView() {
 
             {geoStatus === "captured" && (
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white px-3 py-2 text-xs">
-                <span className="inline-flex items-center gap-1.5 font-bold text-[#087A58]">
+                <span className="inline-flex items-center gap-1.5 font-bold text-[#FF3F5D]">
                   <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                   <span>Location Captured</span>
                 </span>
@@ -782,7 +798,7 @@ export function CheckoutView() {
                     href={form.locationLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-semibold text-[#064E42] underline"
+                    className="inline-flex items-center gap-1 font-semibold text-[#C92343] underline"
                   >
                     <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Preview on Google Maps</span>
@@ -792,7 +808,7 @@ export function CheckoutView() {
             )}
 
             {(geoStatus === "denied" || geoStatus === "unsupported") && geoMessage && (
-              <p className="text-xs font-medium text-[#064E42]" role="status">
+              <p className="text-xs font-medium text-[#C92343]" role="status">
                 {geoMessage}
               </p>
             )}
@@ -811,7 +827,7 @@ export function CheckoutView() {
                 errors.locationLink ? "hint-location err-location" : "hint-location"
               }
               placeholder="https://www.google.com/maps?q=... or extra pin instructions"
-              className="min-h-[44px] w-full rounded-xl border border-[#D4DDD8] bg-white px-3.5 text-sm text-[#151515] placeholder:text-[#777777] focus:border-[#087A58]"
+              className="min-h-[44px] w-full rounded-xl border border-[#D4DDD8] bg-white px-3.5 text-sm text-[#151515] placeholder:text-[#777777] focus:border-[#FF3F5D]"
             />
             {errors.locationLink && (
               <p id="err-location" className="flex items-center gap-1.5 text-xs font-medium text-[#C62828]">
@@ -836,17 +852,41 @@ export function CheckoutView() {
               value={form.instructions}
               onChange={(e) => handleChange("instructions", e.target.value)}
               placeholder="e.g., Call on arrival at the main gate, please pack momo achar separately"
-              className="w-full rounded-xl border border-[#D4DDD8] bg-white p-3.5 text-base text-[#151515] placeholder:text-[#777777] focus:border-[#087A58]"
+              className="w-full rounded-xl border border-[#D4DDD8] bg-white p-3.5 text-base text-[#151515] placeholder:text-[#777777] focus:border-[#FF3F5D]"
             />
           </div>
+
+          {hasAdultItems && (
+            <div className={`rounded-2xl border p-4 ${adultAgeError ? "border-[#C62828] bg-[#FFF5F5]" : "border-[#FFD1DA] bg-[#FFF0F2]/70"}`}>
+              <label htmlFor="checkout-adult-age" className="flex cursor-pointer items-start gap-3 text-sm font-semibold text-[#302b43]">
+                <input
+                  ref={adultAgeRef}
+                  id="checkout-adult-age"
+                  type="checkbox"
+                  checked={form.adultAgeConfirmed === true}
+                  onChange={(event) => {
+                    setForm((previous) => ({ ...previous, adultAgeConfirmed: event.target.checked }));
+                    if (event.target.checked) setAdultAgeError(false);
+                  }}
+                  aria-invalid={adultAgeError}
+                  aria-describedby={adultAgeError ? "checkout-adult-age-error" : "checkout-adult-age-help"}
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-[#C92343]"
+                />
+                <span>I confirm I am at least {BUSINESS_CONFIG.compliance.liquorMinimumAge} years old and understand my age may be checked at delivery.</span>
+              </label>
+              <p id={adultAgeError ? "checkout-adult-age-error" : "checkout-adult-age-help"} className={`ml-7 mt-2 text-xs leading-5 ${adultAgeError ? "font-semibold text-[#C62828]" : "text-[#716b70]"}`}>
+                {adultAgeError ? "Please confirm your age to continue with these items." : "This confirmation is required when your basket includes adult beverages."}
+              </p>
+            </div>
+          )}
 
           <div className="pt-2">
             <button
               type="submit"
               disabled={eligibleItems.length === 0 || isSubmitting}
-              className="inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-[#064E42] px-6 text-base font-bold text-white shadow-sm transition hover:bg-[#087A58] active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-[#E6ECE9] disabled:text-[#5E6461]"
+              className="inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-[#C92343] px-6 text-base font-bold text-white shadow-sm transition hover:bg-[#FF3F5D] active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-[#E6ECE9] disabled:text-[#5E6461]"
             >
-              <MessageCircle className="h-5 w-5 text-[#A6F45B]" aria-hidden="true" />
+              <MessageCircle className="h-5 w-5 text-[#FFE1E6]" aria-hidden="true" />
               <span>
                 {isSubmitting
                   ? "Preparing Order..."
@@ -854,7 +894,7 @@ export function CheckoutView() {
               </span>
             </button>
             <p className="mt-2.5 text-center text-xs text-[#5E6461]">
-              Clicking above triggers our store email alert and opens WhatsApp with your itemized order. Press{" "}
+              Your itemized order opens in WhatsApp for confirmation. A backup email alert is sent to the store when available. Press{" "}
               <strong>Send</strong> inside WhatsApp to confirm with our Janakpur shop.
             </p>
           </div>
@@ -866,7 +906,7 @@ export function CheckoutView() {
               <h2 className="text-lg font-extrabold text-[#151515]">
                 Order Summary
               </h2>
-              <span className="rounded-full bg-[#087A58] px-3 py-1 text-xs font-bold text-white">
+              <span className="rounded-full bg-[#FF3F5D] px-3 py-1 text-xs font-bold text-white">
                 {eligibleItems.reduce((s, i) => s + i.quantity, 0)} items
               </span>
             </div>
@@ -889,7 +929,7 @@ export function CheckoutView() {
                         <button
                           type="button"
                           onClick={() => removeItem(item.key)}
-                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#5E6461] hover:bg-[#EAF7F1] hover:text-[#C62828]"
+                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#5E6461] hover:bg-[#FFF0F2] hover:text-[#C62828]"
                           aria-label={`${copy.product.removeItem}: ${item.name}`}
                         >
                           <Trash2 className="h-4 w-4" aria-hidden="true" />
@@ -899,7 +939,7 @@ export function CheckoutView() {
                         {item.variantLabel ?? item.unitLabel} • {formatNPR(item.price)} each
                       </p>
                       <div className="mt-2 flex items-center justify-between">
-                        <div className="inline-flex items-center rounded-full bg-[#064E42] px-1 text-white">
+                        <div className="inline-flex items-center rounded-full bg-[#C92343] px-1 text-white">
                           <button
                             type="button"
                             onClick={() => updateQuantity(item.key, item.quantity - 1)}
@@ -943,7 +983,7 @@ export function CheckoutView() {
               </div>
               <div className="flex justify-between text-[#5E6461]">
                 <dt>{copy.basket.deliveryFee}</dt>
-                <dd className="tabular-nums font-semibold text-[#087A58]">
+                <dd className="tabular-nums font-semibold text-[#FF3F5D]">
                   {deliveryFee === 0 ? copy.basket.freeDelivery : formatNPR(deliveryFee)}
                 </dd>
               </div>

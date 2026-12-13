@@ -36,11 +36,11 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
   return (
     <div>
-      <div className="border-b border-[#E6ECE9] bg-[#EAF7F1]/60">
+      <div className="border-b border-[#E6ECE9] bg-[#FFF0F2]/60">
         <div className="no-scrollbar mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3 sm:px-6">
           <Link
             href="/shop"
-            className="inline-flex min-h-[38px] shrink-0 items-center rounded-full border border-[#E6ECE9] bg-white px-4 text-xs font-bold text-[#151515] hover:border-[#087A58]"
+            className="inline-flex min-h-[38px] shrink-0 items-center rounded-full border border-[#E6ECE9] bg-white px-4 text-xs font-bold text-[#151515] hover:border-[#FF3F5D]"
           >
             All Items
           </Link>
@@ -53,8 +53,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                 aria-current={active ? "page" : undefined}
                 className={`inline-flex min-h-[38px] shrink-0 items-center rounded-full px-4 text-xs font-bold transition ${
                   active
-                    ? "bg-[#064E42] text-white"
-                    : "border border-[#E6ECE9] bg-white text-[#151515] hover:border-[#087A58]"
+                    ? "bg-[#C92343] text-white"
+                    : "border border-[#E6ECE9] bg-white text-[#151515] hover:border-[#FF3F5D]"
                 }`}
               >
                 {c.shortName}

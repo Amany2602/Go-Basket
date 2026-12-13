@@ -32,13 +32,13 @@ const BEST_SELLER_TABS: readonly { id: BestSellerTabId; label: string; isLiquor?
 ];
 
 export function BestSellersSection() {
-  const [activeTab, setActiveTab] = useState<BestSellerTabId>("liquor");
+  const [activeTab, setActiveTab] = useState<BestSellerTabId>("snacks");
 
   const activeIsLiquorTab = BEST_SELLER_TABS.find((t) => t.id === activeTab)?.isLiquor;
 
   const filteredProducts = useMemo(() => {
     if (activeTab === "liquor") {
-      return PRODUCTS.filter((p) => p.category === "liquor").slice(0, 10);
+      return PRODUCTS.filter((p) => p.category === "liquor").slice(0, 5);
     }
     if (
       activeTab === "beer" ||
@@ -57,16 +57,14 @@ export function BestSellersSection() {
   }, [activeTab]);
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
+    <section id="best-sellers" className="mx-auto max-w-7xl scroll-mt-28 px-4 py-8 sm:px-6 sm:py-10">
       {/* Header Row matching Screenshot 5 */}
       <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <h2 className="text-2xl font-extrabold tracking-tight text-[#151515] sm:text-3xl">
-            Go Basket Best Sellers
-          </h2>
+          <div><p className="mb-2 text-[11px] font-extrabold uppercase tracking-[.16em] text-[#FF3F5D]">More from our shelves</p><h2 className="text-2xl font-extrabold tracking-tight text-[#302b43] sm:text-3xl">Explore more in Janakpur</h2><p className="mt-1.5 text-sm text-[#77737c]">Browse another department and find something for the rest of your basket.</p></div>
           {activeIsLiquorTab && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#EAF7F1] px-3 py-1 text-xs font-bold text-[#064E42]">
-              <Wine className="h-3.5 w-3.5 text-[#087A58]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF0F2] px-3 py-1 text-xs font-bold text-[#C92343]">
+              <Wine className="h-3.5 w-3.5 text-[#FF3F5D]" aria-hidden="true" />
               <span>Local Spirits &amp; Chilled Beer</span>
             </span>
           )}
@@ -74,7 +72,7 @@ export function BestSellersSection() {
 
         <Link
           href={activeIsLiquorTab ? "/categories/liquor" : `/categories/${activeTab}`}
-          className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#151515] pr-1.5 pl-4 text-xs font-bold text-white transition hover:bg-[#064E42] sm:text-sm"
+          className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#151515] pr-1.5 pl-4 text-xs font-bold text-white transition hover:bg-[#C92343] sm:text-sm"
         >
           <span>{activeIsLiquorTab ? "Explore Liquor" : "Show All"}</span>
           <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#151515]">
@@ -100,8 +98,8 @@ export function BestSellersSection() {
               onClick={() => setActiveTab(tab.id)}
               className={`min-h-[40px] shrink-0 rounded-full px-5 text-xs font-bold transition sm:text-sm ${
                 isActive
-                  ? "bg-[#064E42] text-white shadow-xs"
-                  : "border border-[#E6ECE9] bg-white text-[#151515] hover:border-[#087A58] hover:bg-[#EAF7F1]"
+                  ? "bg-[#C92343] text-white shadow-xs"
+                  : "border border-[#E6ECE9] bg-white text-[#151515] hover:border-[#FF3F5D] hover:bg-[#FFF0F2]"
               }`}
             >
               {tab.label}

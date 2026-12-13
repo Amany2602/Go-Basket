@@ -1,214 +1,148 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Pause, Play, Sparkles } from "lucide-react";
+import { PRODUCTS } from "@/data/products";
+import { getCategoryBySlug } from "@/data/categories";
 import { formatNPR } from "@/lib/format";
+import { BUSINESS_CONFIG } from "@/config/business";
 
-interface HeroProductItem {
-  id: string;
-  name: string;
-  categoryLabel: string;
-  price: number;
-  image: string;
-  floatClass: string;
-  sizeClass: string;
-  href: string;
-}
-
-const HERO_PRODUCTS: HeroProductItem[] = [
-  {
-    id: "prod-current-sticks",
-    name: "Current Sticks",
-    categoryLabel: "Snacks & Noodles",
-    price: 50,
-    image: "/images/hero-products/current.png",
-    floatClass: "animate-hero-float-a",
-    sizeClass: "h-28 w-24 sm:h-36 sm:w-28 lg:h-40 lg:w-32",
-    href: "/products/prod-current-sticks",
-  },
-  {
-    id: "prod-liquor-whisky",
-    name: "Old Durbar Whisky",
-    categoryLabel: "Liquor & Drinks",
-    price: 2775,
-    image: "/images/hero-products/whisky-bottle.png",
-    floatClass: "animate-hero-float-b",
-    sizeClass: "h-36 w-20 sm:h-44 sm:w-24 lg:h-48 lg:w-28",
-    href: "/products/prod-liquor-whisky",
-  },
-  {
-    id: "prod-dairy-milk",
-    name: "Dairy Milk Silk",
-    categoryLabel: "Chocolates",
-    price: 210,
-    image: "/images/products/dairy-milk.jpg",
-    floatClass: "animate-hero-float-c",
-    sizeClass: "h-28 w-28 sm:h-32 sm:w-32 lg:h-36 lg:w-36",
-    href: "/products/prod-dairy-milk",
-  },
-  {
-    id: "prod-farm-eggs",
-    name: "Farm Fresh Eggs",
-    categoryLabel: "Daily Essentials",
-    price: 210,
-    image: "/images/hero-products/farm-eggs.png",
-    floatClass: "animate-hero-float-a",
-    sizeClass: "h-24 w-32 sm:h-28 sm:w-40 lg:h-32 lg:w-44",
-    href: "/products/prod-farm-eggs",
-  },
-  {
-    id: "prod-pepsi-cold-drink",
-    name: "Pepsi Chilled",
-    categoryLabel: "Drinks & Tea",
-    price: 50,
-    image: "/images/hero-products/pepsi.png",
-    floatClass: "animate-hero-float-b",
-    sizeClass: "h-32 w-16 sm:h-40 sm:w-20 lg:h-44 lg:w-24",
-    href: "/products/prod-pepsi-cold-drink",
-  },
-];
-
-/**
- * Spatial depth positions arranged directly over the hero emerald-mint gradient.
- * Slot 0 stays prominently centered in front; slots 1–4 orbit smoothly around it.
- */
-const SLOT_TRANSFORMS = [
-  // Slot 0: Center spotlight
-  {
-    wrapper:
-      "left-1/2 top-1/2 -translate-x-1/2 -translate-y-[46%] scale-110 z-30 opacity-100",
-    shadow: "drop-shadow-[0_22px_26px_rgba(6,78,66,0.42)]",
-  },
-  // Slot 1: Upper-left floating
-  {
-    wrapper:
-      "left-[14%] sm:left-[18%] top-[24%] -translate-x-1/2 -translate-y-1/2 scale-[0.78] -rotate-6 z-20 opacity-95",
-    shadow: "drop-shadow-[0_14px_18px_rgba(6,78,66,0.3)]",
-  },
-  // Slot 2: Upper-right floating
-  {
-    wrapper:
-      "left-[86%] sm:left-[82%] top-[24%] -translate-x-1/2 -translate-y-1/2 scale-[0.8] rotate-6 z-20 opacity-95",
-    shadow: "drop-shadow-[0_14px_18px_rgba(6,78,66,0.3)]",
-  },
-  // Slot 3: Lower-left floating
-  {
-    wrapper:
-      "left-[16%] sm:left-[20%] top-[74%] -translate-x-1/2 -translate-y-1/2 scale-[0.76] rotate-3 z-20 opacity-90",
-    shadow: "drop-shadow-[0_12px_16px_rgba(6,78,66,0.28)]",
-  },
-  // Slot 4: Lower-right floating
-  {
-    wrapper:
-      "left-[84%] sm:left-[80%] top-[74%] -translate-x-1/2 -translate-y-1/2 scale-[0.76] -rotate-3 z-20 opacity-90",
-    shadow: "drop-shadow-[0_12px_16px_rgba(6,78,66,0.28)]",
-  },
+const HERO_PRODUCT_IDS = [
+  "prod-liquor-whisky",
+  "prod-truffle-cake",
+  "prod-black-oak",
+  "prod-vanilla-cupcakes",
+  "prod-khukuri-rum",
+  "prod-kings-hill-wine",
+  "prod-farm-eggs",
+  "prod-milk-bread",
+  "prod-pepsi-cold-drink",
+  "prod-rice-5kg",
+  "prod-chana-dal",
+  "prod-nescafe-coffee",
+  "prod-gorkha-beer",
+  "prod-coca-cola",
+  "prod-mineral-water",
+  "prod-challenger-whisky",
 ] as const;
 
+const VISIBLE_PRODUCT_COUNT = 6;
+
 export function HeroProductShowcase() {
-  const [spotlightIndex, setSpotlightIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const featuredProducts = HERO_PRODUCT_IDS.map((id) =>
+    PRODUCTS.find((product) => product.id === id)
+  ).filter((product) => product && product.available);
+  const [rotationIndex, setRotationIndex] = useState(0);
+  const [rotationPaused, setRotationPaused] = useState(false);
+  const [interactionPaused, setInteractionPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(true);
 
   useEffect(() => {
-    if (isPaused) return;
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotionPreference = () => setReducedMotion(mediaQuery.matches);
+    syncMotionPreference();
+    mediaQuery.addEventListener("change", syncMotionPreference);
+    return () => mediaQuery.removeEventListener("change", syncMotionPreference);
+  }, []);
 
-    const timer = window.setInterval(() => {
-      if (
-        typeof window !== "undefined" &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ) {
-        return;
+  useEffect(() => {
+    if (reducedMotion || rotationPaused || interactionPaused || featuredProducts.length <= VISIBLE_PRODUCT_COUNT) return;
+
+    const intervalId = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        setRotationIndex((current) => (current + 1) % featuredProducts.length);
       }
-      setSpotlightIndex((prev) => (prev + 1) % HERO_PRODUCTS.length);
-    }, 3200);
+    }, 3000);
 
-    return () => window.clearInterval(timer);
-  }, [isPaused]);
+    return () => window.clearInterval(intervalId);
+  }, [featuredProducts.length, interactionPaused, reducedMotion, rotationPaused]);
 
-  const activeProduct = HERO_PRODUCTS[spotlightIndex];
+  const visibleProducts = Array.from(
+    { length: Math.min(VISIBLE_PRODUCT_COUNT, featuredProducts.length) },
+    (_, index) => featuredProducts[(rotationIndex + index) % featuredProducts.length]
+  );
 
   return (
-    <div
-      className="relative mx-auto flex h-[270px] w-full max-w-lg flex-col items-center justify-center select-none sm:h-[320px] lg:h-[345px]"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocusCapture={() => setIsPaused(true)}
-      onBlurCapture={() => setIsPaused(false)}
-      aria-label="Featured floating products"
-    >
-      {/* Subtle lime/mint ambient glow blending behind the center spotlight product */}
+    <div className="relative mx-auto w-full max-w-[650px] py-5 sm:py-8">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-[8%] rounded-full bg-[radial-gradient(circle,rgba(255,201,169,.38),rgba(255,228,232,.2)_42%,transparent_72%)]" />
+      <div aria-hidden="true" className="premium-twinkle absolute left-[13%] top-[19%] h-2 w-2 rounded-full bg-[#ff8b9d] shadow-[0_0_18px_5px_rgba(255,63,93,.25)]" />
+      <div aria-hidden="true" className="premium-twinkle-delayed absolute right-[14%] bottom-[19%] h-1.5 w-1.5 rounded-full bg-[#f4c942] shadow-[0_0_16px_4px_rgba(244,201,66,.3)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[88%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/80" />
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#ffb3bf]/45" />
+      <div className="absolute right-[8%] top-[5%] z-20 flex items-center gap-1.5 rounded-full border border-white/80 bg-white/75 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.14em] text-[#9b5363] shadow-sm backdrop-blur sm:right-[9%] sm:top-[3%] sm:text-[11px]">
+        <Sparkles className="h-3.5 w-3.5 text-[#fa405d]" aria-hidden="true" /> Little luxuries
+      </div>
+
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#A6F45B]/25 blur-3xl sm:h-60 sm:w-60"
-      />
-
-      {/* Transparent cutout product items orbiting seamlessly over the hero gradient */}
-      <div className="relative h-full w-full">
-        {HERO_PRODUCTS.map((product, idx) => {
-          const total = HERO_PRODUCTS.length;
-          const slotIndex = (idx - spotlightIndex + total) % total;
-          const slot = SLOT_TRANSFORMS[slotIndex];
-          const isSpotlight = slotIndex === 0;
-
+        className="relative z-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3"
+        onMouseEnter={() => setInteractionPaused(true)}
+        onMouseLeave={() => setInteractionPaused(false)}
+        onFocusCapture={() => setInteractionPaused(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            setInteractionPaused(false);
+          }
+        }}
+        aria-label="Featured Go Basket products, rotating every three seconds"
+      >
+        {visibleProducts.map((product) => {
+          if (!product) return null;
+          const price = product.variants?.[0]?.price ?? product.price;
+          const categoryLabel = product.category === "liquor"
+            ? `${BUSINESS_CONFIG.compliance.liquorMinimumAge}+ · ${product.subcategory}`
+            : getCategoryBySlug(product.category)?.shortName ?? "Store Pick";
           return (
             <Link
               key={product.id}
-              href={product.href}
-              aria-label={`View ${product.name} (${formatNPR(product.price)})`}
-              className={`group absolute block rounded-full transition-all duration-700 ease-out focus-visible:ring-2 focus-visible:ring-[#A6F45B] ${slot.wrapper}`}
+              href={`/products/${product.id}`}
+              className={`group relative flex h-[166px] flex-col overflow-hidden rounded-[20px] border border-white/85 bg-white/95 p-2.5 shadow-[0_12px_30px_-24px_rgba(72,44,53,.35)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#ff9bab] hover:shadow-[0_18px_36px_-24px_rgba(158,49,75,.24)] sm:h-[194px] sm:rounded-[24px] sm:p-3 md:h-[204px]`}
             >
-              <div
-                className={`relative ${product.floatClass} ${product.sizeClass} transition-transform duration-300 group-hover:scale-105`}
-              >
+              <div className="flex h-full flex-col">
+              <div className="relative mb-2 flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-[14px] bg-[linear-gradient(145deg,#fff8f5,#fff0f3)] sm:rounded-[17px]">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_70%,rgba(255,205,185,.35),transparent_60%)]" />
                 <Image
                   src={product.image}
                   alt={product.name}
                   fill
-                  priority
-                  sizes="(max-width: 640px) 150px, 200px"
-                  className={`object-contain ${slot.shadow}`}
+                  sizes="(max-width: 640px) 42vw, (max-width: 1024px) 28vw, 180px"
+                  loading={rotationIndex === 0 ? "eager" : "lazy"}
+                  className="relative z-10 object-contain p-2 transition-transform duration-200 group-hover:scale-[1.04] sm:p-3"
                 />
-              </div>
-
-              {isSpotlight && (
-                <span className="pointer-events-none absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#064E42]/90 px-3 py-1 text-[11px] font-bold tracking-tight text-[#EAF7F1] shadow-md backdrop-blur-sm">
-                  {product.name} ·{" "}
-                  <span className="text-[#A6F45B] tabular-nums">
-                    {formatNPR(product.price)}
-                  </span>
+                <span className="absolute right-2 top-2 z-20 rounded-full border border-white/70 bg-white/85 px-2 py-1 text-[9px] font-bold text-[#ac5c6d] shadow-sm sm:text-[10px]">
+                  {categoryLabel}
                 </span>
-              )}
+              </div>
+              <div className="flex items-center justify-between gap-1.5 px-0.5">
+                <div className="min-w-0">
+                  <p className="line-clamp-1 text-[10px] font-extrabold text-[#302b43] sm:text-xs">{product.name}</p>
+                  <p className="mt-0.5 text-[10px] font-bold text-[#fa405d] sm:text-[11px]">{formatNPR(price)}</p>
+                </div>
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#fff0f2] text-[#fa405d] transition group-hover:bg-[#fa405d] group-hover:text-white sm:h-8 sm:w-8">
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </div>
+              </div>
             </Link>
           );
         })}
       </div>
-
-      {/* Minimal dot controls to manually spotlight any product */}
-      <div
-        className="relative z-30 mt-2 flex items-center gap-1.5"
-        role="tablist"
-        aria-label="Select featured hero product"
-      >
-        {HERO_PRODUCTS.map((product, idx) => {
-          const isActive = idx === spotlightIndex;
-          return (
-            <button
-              key={product.id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              aria-label={`Spotlight ${product.name}`}
-              onClick={() => setSpotlightIndex(idx)}
-              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                isActive
-                  ? "w-6 bg-[#064E42]"
-                  : "w-1.5 bg-[#064E42]/30 hover:bg-[#064E42]/60"
-              }`}
-            />
-          );
-        })}
-        <span className="sr-only">Currently featuring {activeProduct.name}</span>
+      <div className="relative z-10 mt-3 flex items-center justify-center gap-2 text-[#8b7780] sm:mt-4">
+        <p className="text-center text-[10px] font-medium tracking-wide sm:text-xs">
+          A rotating taste of what Go Basket brings to your door
+        </p>
+        {!reducedMotion && (
+          <button
+            type="button"
+            onClick={() => setRotationPaused((paused) => !paused)}
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/80 bg-white/65 text-[#9b5363] transition hover:bg-white"
+            aria-label={rotationPaused ? "Resume featured product rotation" : "Pause featured product rotation"}
+            title={rotationPaused ? "Resume rotation" : "Pause rotation"}
+          >
+            {rotationPaused ? <Play className="h-3 w-3" aria-hidden="true" /> : <Pause className="h-3 w-3" aria-hidden="true" />}
+          </button>
+        )}
       </div>
     </div>
   );

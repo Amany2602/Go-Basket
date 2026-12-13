@@ -129,7 +129,7 @@ export const BUSINESS_CONFIG: BusinessConfig = {
         "Stock up on rice, lentils, cooking oil, dairy, eggs, and household care.",
       href: "/categories/grocery",
       image: "/images/categories/grocery.jpg",
-      gradientClass: "bg-gradient-to-b from-[#087A58] via-[#4EA68B] to-[#EAF7F1]",
+      gradientClass: "bg-gradient-to-b from-[#FF3F5D] via-[#F0798C] to-[#FFF0F2]",
       textClass: "text-white",
     },
     {

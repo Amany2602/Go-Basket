@@ -36,29 +36,35 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
     typeof activeOriginalPrice === "number" && activeOriginalPrice > activePrice;
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#EDF2EF] bg-white p-3.5 shadow-[0_6px_22px_-10px_rgba(8,122,88,0.14)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B8E3D2] hover:shadow-[0_12px_28px_-12px_rgba(8,122,88,0.22)]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-[#ece8e6] bg-white p-3 shadow-[0_8px_26px_-18px_rgba(48,43,67,.3)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#efb2bd] hover:shadow-[0_20px_38px_-22px_rgba(120,54,68,.25)] sm:p-4">
       <Link
         href={`/products/${product.id}`}
-        className="relative mb-3 block aspect-[4/3] w-full overflow-hidden rounded-xl bg-white"
+        className="relative mb-3 block aspect-square w-full overflow-hidden rounded-[18px] bg-[linear-gradient(145deg,#fbf9f6,#fff1f2)]"
       >
         <ProductImage
           src={product.image}
           alt={product.name}
           priority={priority}
-          className={`transition-transform duration-300 group-hover:scale-[1.04] ${
+          className={`transition-transform duration-500 group-hover:scale-[1.07] ${
             !product.available ? "opacity-55 grayscale-[35%]" : ""
           }`}
         />
 
         {isRestrictedBlocked ? (
-          <span className="absolute top-2 left-2 rounded-full bg-[#064E42] px-2.5 py-0.5 text-[10px] font-bold text-[#A6F45B]">
+          <span className="absolute top-2 left-2 rounded-full bg-[#C92343] px-2.5 py-0.5 text-[10px] font-bold text-[#FFE1E6]">
             21+ Preview
           </span>
         ) : product.isDemoData && product.badge ? (
-          <span className="absolute top-2 left-2 rounded-full bg-[#EAF7F1] px-2.5 py-0.5 text-[10px] font-bold text-[#064E42]">
+          <span className="absolute top-2 left-2 rounded-full bg-[#FFF0F2] px-2.5 py-0.5 text-[10px] font-bold text-[#C92343]">
             {product.badge}
           </span>
         ) : null}
+
+        {product.category === "liquor" && !isRestrictedBlocked && (
+          <span className="absolute top-2 right-2 rounded-full border border-white/80 bg-white/90 px-2 py-1 text-[9px] font-extrabold text-[#C92343] shadow-sm">
+            {BUSINESS_CONFIG.compliance.liquorMinimumAge}+
+          </span>
+        )}
 
         {!product.available && (
           <span className="absolute inset-x-2 bottom-2 rounded-full bg-[#151515]/85 px-2.5 py-0.5 text-center text-[11px] font-semibold text-white">
@@ -67,22 +73,22 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col items-center text-center">
-        <h3 className="text-sm font-bold leading-snug text-[#151515]">
+      <div className="flex flex-1 flex-col items-start text-left">
+        <p className="mb-1 text-[9px] font-extrabold uppercase tracking-[.13em] text-[#a2747c] sm:text-[10px]">
+          {product.subcategory}
+        </p>
+        <h3 className="min-h-9 text-[13px] font-extrabold leading-snug text-[#302b43] sm:text-sm">
           <Link
             href={`/products/${product.id}`}
-            className="line-clamp-2 hover:text-[#087A58]"
+            className="line-clamp-2 hover:text-[#FF3F5D]"
           >
             {product.name}
           </Link>
         </h3>
 
-        <p className="mt-0.5 text-[11px] font-medium text-[#777777]">
-          {product.subcategory}
-        </p>
-
-        <div className="mt-2.5 flex flex-wrap items-baseline justify-center gap-x-1.5 gap-y-0.5">
-          <span className="tabular-nums whitespace-nowrap text-base font-extrabold text-[#151515]">
+        <div className="mt-auto w-full border-t border-[#f0ecea] pt-2.5">
+          <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+          <span className="tabular-nums whitespace-nowrap text-base font-extrabold text-[#302b43]">
             {formatNPR(activePrice)}
           </span>
           <span className="whitespace-nowrap text-xs font-medium text-[#777777]">
@@ -93,13 +99,14 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
               {formatNPR(activeOriginalPrice)}
             </span>
           )}
+          </div>
         </div>
 
-        <div className="mt-auto w-full pt-3">
+        <div className="w-full pt-3">
           {isRestrictedBlocked ? (
             <Link
               href={`/products/${product.id}`}
-              className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-full border border-[#B8E3D2] bg-[#EAF7F1] px-3 text-[11px] font-bold text-[#064E42] hover:bg-[#B8E3D2]/60"
+              className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-full border border-[#FFD1DA] bg-[#FFF0F2] px-3 text-[11px] font-bold text-[#C92343] hover:bg-[#FFD1DA]/60"
             >
               <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
               <span>Licensing Pending (21+)</span>
@@ -114,7 +121,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
             </button>
           ) : qtyInBasket > 0 ? (
             <div
-              className="inline-flex min-h-[40px] w-full items-center justify-between rounded-full bg-[#064E42] px-1.5 text-white shadow-xs"
+              className="inline-flex min-h-[40px] w-full items-center justify-between rounded-full bg-[#C92343] px-1.5 text-white shadow-xs"
               role="group"
               aria-label={`Quantity controls for ${product.name}`}
             >
@@ -145,7 +152,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
             <button
               type="button"
               onClick={() => addItem(product, defaultVariant, 1)}
-              className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-full bg-[#F3F5F4] px-3 text-xs font-bold text-[#151515] transition hover:bg-[#087A58] hover:text-white active:scale-[0.98]"
+              className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-full bg-[#FFF0F2] px-3 text-xs font-extrabold text-[#C92343] transition hover:bg-[#C92343] hover:text-white active:scale-[0.98]"
             >
               <Plus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Add to Basket</span>

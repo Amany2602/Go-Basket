@@ -38,7 +38,7 @@ export function PromoShowcaseSection() {
             <div className="pt-1">
               <Link
                 href={promoBanner.ctaHref}
-                className="inline-flex min-h-[46px] items-center gap-3 rounded-full bg-[#151515] pr-2 pl-6 text-sm font-bold text-white shadow-sm transition hover:bg-[#064E42]"
+                className="inline-flex min-h-[46px] items-center gap-3 rounded-full bg-[#151515] pr-2 pl-6 text-sm font-bold text-white shadow-sm transition hover:bg-[#C92343]"
               >
                 <span>{promoBanner.ctaLabel}</span>
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#151515]">

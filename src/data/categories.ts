@@ -8,7 +8,7 @@ export const CATEGORIES: readonly Category[] = [
     description:
       "Chilled local beers, whiskies, Khukuri rum, Himalayan vodkas & fruit wines available in Janakpur.",
     image: "/images/categories/liquor.jpg",
-    pastelClass: "bg-gradient-to-b from-[#D8F3E8] to-[#EAF7F1] border-[#9CD8C1]",
+    pastelClass: "bg-gradient-to-b from-[#FFE8EC] to-[#FFF0F2] border-[#F2A8B5]",
     accentHighlight: true,
   },
   {
@@ -60,7 +60,7 @@ export const CATEGORIES: readonly Category[] = [
     shortName: "Fast Food",
     description: "Steamed momos, hot chowmein, crispy burgers, frozen fries & party packs.",
     image: "/images/categories/fast-food.jpg",
-    pastelClass: "bg-[#EAF7F0] border-[#D6EFE2]",
+    pastelClass: "bg-[#FFF0F2] border-[#F6D7DD]",
   },
   {
     slug: "beverages",

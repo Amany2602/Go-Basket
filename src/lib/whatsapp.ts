@@ -62,6 +62,10 @@ export function buildOrderWhatsAppMessage(
     `Landmark: ${landmark}`,
   ];
 
+  if (customer.adultAgeConfirmed && items.some((item) => item.category === "liquor" || item.restrictedCategory)) {
+    lines.push(`Adult beverage age confirmation: Customer confirms they meet the ${BUSINESS_CONFIG.compliance.liquorMinimumAge}+ age requirement.`);
+  }
+
   if (locationLink) {
     lines.push(`Live Location / Pin: ${locationLink}`);
   }
